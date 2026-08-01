@@ -55,6 +55,11 @@
   }
   section { padding: 90px 24px; scroll-margin-top: 76px; }
   .wrap { max-width: var(--maxw); margin: 0 auto; }
+  /* mobile: tighten the vertical gaps between sections */
+  @media (max-width: 700px) {
+    section { padding-top: 46px; padding-bottom: 46px; }
+    #watch { padding-top: 0; }
+  }
 
   /* nav: transparent over hero, violet after scroll */
   nav {
@@ -107,8 +112,16 @@
   }
 
   /* hero */
-  header { position: relative; background: var(--violet); }
+  header { position: relative; background: var(--violet); overflow: hidden; }
   .hero-photo { display: block; width: 100%; height: auto; }
+  /* desktop only: nudge the hero left so the band sits centred instead of
+     right-of-centre. the negative top/bottom margins clip the extra height the
+     scale-up adds, so the hero stays exactly as tall as before.
+     mobile (<=700px) loads a different source image and is untouched.
+     to nudge more/less: change 10.8 and keep margin-top/bottom = 10.8 x 0.348 */
+  @media (min-width: 701px) {
+    .hero-photo { width: 110.8%; margin-left: -10.8%; margin-top: -3.76%; margin-bottom: -3.76%; }
+  }
 
   /* listen / album: the sky blue band */
   #album { background: var(--blue); color: #fff; }
@@ -151,6 +164,7 @@
   .album-btns .btn { flex: 1; min-width: 0; padding: 13px 10px; background: #fff; color: var(--violet); }
   .album-btns .btn:hover { background: var(--yellow); color: var(--violet); }
   .spotify-full { max-width: var(--maxw); margin: 48px auto 0; }
+  @media (max-width: 700px) { .spotify-full { margin-top: 28px; } }
   .spotify-full iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
   @media (max-width: 800px) { .album-grid { grid-template-columns: 1fr; gap: 30px; } }
 
