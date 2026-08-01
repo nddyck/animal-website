@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>posters — animal</title>
+<meta name="description" content="Show posters from animal, prog-jam band from Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF6EE;
+    --violet: #4A3F8C;
+    --green: #3DBE64;
+    --coral: #F5764E;
+    --yellow: #F5B942;
+    --blue: #3E8FD0;
+    --maxw: 1100px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream); color: var(--violet);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  h2 {
+    font-weight: 800;
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    text-transform: lowercase; letter-spacing: -0.5px;
+    line-height: 1.05; margin-bottom: 30px;
+    color: var(--violet);
+  }
+  section { padding: 90px 24px; scroll-margin-top: 76px; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+  /* nav: transparent over hero, violet after scroll */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 12px 20px;
+    background: transparent; border-bottom: 1px solid transparent;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  nav.solid, nav.open { background: rgba(74,63,140,0.96); backdrop-filter: blur(10px); border-bottom-color: rgba(251,246,238,0.15); }
+  .nav-logo { justify-self: center; }
+  .nav-logo img { height: 44px; display: block; filter: drop-shadow(0 1px 8px rgba(0,0,0,0.45)); }
+  .socials { display: flex; gap: 18px; justify-self: start; align-items: center; }
+  .socials a {
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; transition: all 0.15s ease;
+    filter: drop-shadow(0 1px 6px rgba(0,0,0,0.35));
+  }
+  .socials a:hover { color: var(--green); transform: translateY(-2px); }
+  .socials svg { width: 24px; height: 24px; fill: currentColor; }
+  .burger {
+    justify-self: end; width: 44px; height: 44px;
+    background: transparent; border: 0; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; transition: all 0.15s ease;
+    filter: drop-shadow(0 1px 6px rgba(0,0,0,0.35));
+  }
+  .burger span { display: block; width: 26px; height: 3px; background: #fff; border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease; }
+  .burger:hover span { background: var(--green); }
+  nav.open .burger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  nav.open .burger span:nth-child(2) { opacity: 0; }
+  nav.open .burger span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  .menu {
+    position: absolute; top: 100%; right: 0;
+    min-width: 250px; padding: 20px 28px 24px;
+    background: rgba(74,63,140,0.98); border-top: 0;
+    border-radius: 0 0 0 16px;
+    display: none; flex-direction: column; gap: 13px;
+  }
+  nav.open .menu { display: flex; }
+  .menu a {
+    color: var(--cream); font-weight: 800;
+    font-size: 1.15rem; text-transform: lowercase; letter-spacing: 0.5px;
+  }
+  .menu a:hover { color: var(--green); }
+  @media (max-width: 560px) {
+    .socials { gap: 12px; }
+    .socials svg { width: 20px; height: 20px; }
+    .nav-logo img { height: 34px; }
+  }
+
+  main { max-width: var(--maxw); margin: 0 auto; padding: 130px 24px 90px; }
+  h1 {
+    font-weight: 800;
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    text-transform: lowercase; letter-spacing: -0.5px;
+    color: var(--violet);
+  }
+  p.intro { margin: 14px 0 44px; max-width: 620px; font-size: 1.05rem; }
+  .poster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .poster-card {
+    background: #fff; padding: 12px; display: block; border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(74,63,140,0.1);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .poster-card:hover { transform: translateY(-4px) rotate(-0.5deg); box-shadow: 0 14px 34px rgba(74,63,140,0.2); }
+  .poster-card img { width: 100%; display: block; border-radius: 4px; }
+  @media (max-width: 800px) { .poster-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .poster-grid { grid-template-columns: 1fr; } }
+  footer {
+    background: var(--violet); color: var(--cream);
+    padding: 30px 24px 40px; text-align: center; font-size: 0.85rem;
+  }
+  footer a { color: var(--yellow); }
+</style>
+<link rel="canonical" href="https://animal.band/posters.html">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#4A3F8C">
+</head>
+<body>
+
+<nav id="nav" class="solid">
+  <div class="socials">
+        <a href="https://open.spotify.com/artist/0JU9ofo4dXCkUiMKxnT58X" target="_blank" rel="noopener" aria-label="animal on Spotify" title="Spotify">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.4-.7.5-1 .3-2.9-1.8-6.5-2.2-10.8-1.2-.4.1-.8-.2-.9-.6-.1-.4.2-.8.6-.9 4.7-1.1 8.7-.6 11.9 1.4.3.2.4.7.2 1zm1.5-3.3c-.3.4-.8.6-1.3.3-3.3-2-8.3-2.6-12.2-1.4-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 4.4-1.3 9.9-.7 13.7 1.6.4.2.5.8.3 1.2zm.1-3.4C15.2 8.3 8.7 8.1 5 9.2c-.6.2-1.2-.2-1.4-.7-.2-.6.2-1.2.7-1.4 4.3-1.3 11.4-1 15.9 1.6.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4z"/></svg>
+        </a>
+        <a href="https://music.apple.com/ca/artist/animal/1771957204" target="_blank" rel="noopener" aria-label="animal on Apple Music" title="Apple Music">
+          <svg viewBox="0 0 24 24"><path d="M17.7 1H6.3C3.4 1 1 3.4 1 6.3v11.4C1 20.6 3.4 23 6.3 23h11.4c2.9 0 5.3-2.4 5.3-5.3V6.3C23 3.4 20.6 1 17.7 1zm-.6 5.1v9.2c0 1.5-1.2 2.6-2.7 2.6-1.2 0-2.1-.8-2.1-1.9 0-1.1 1-1.9 2.2-1.9.5 0 .9.1 1.2.3V8.4l-6.2 1.3v7.5c0 1.5-1.2 2.6-2.7 2.6-1.2 0-2.1-.8-2.1-1.9 0-1.1 1-1.9 2.2-1.9.5 0 .9.1 1.2.3V7.5c0-.5.3-.9.8-1l7.1-1.5c.6-.1 1.1.3 1.1 1.1z"/></svg>
+        </a>
+        <a href="https://animaltheband.bandcamp.com" target="_blank" rel="noopener" aria-label="animal on Bandcamp" title="Bandcamp">
+          <svg viewBox="0 0 24 24"><path d="M0 18.8L7.8 5.2H24l-7.8 13.6H0z"/></svg>
+        </a>
+        <a href="https://instagram.com/animalband_" target="_blank" rel="noopener" aria-label="animal on Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c0 1.3.2 2.1.5 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.4 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3 0 2.1-.2 2.9-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.4-1.6.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c0-1.3-.2-2.1-.5-2.9-.3-.8-.7-1.5-1.4-2.2C21.3 1.2 20.6.8 19.8.5 19 .2 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm7.9-10.4c0 .8-.6 1.4-1.4 1.4-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4.8 0 1.4.6 1.4 1.4z"/></svg>
+        </a>
+  </div>
+  <a class="nav-logo" href="index.html"><img src="images/logo-flat.png" alt="animal"></a>
+  <button class="burger" id="burger" aria-label="menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="menu" id="menu">
+    <a href="index.html#album">listen</a>
+    <a href="index.html#about">about</a>
+    <a href="index.html#watch">watch</a>
+    <a href="index.html#photos">photos</a>
+    <a href="posters.html">posters</a>
+    <a href="index.html#booking">booking</a>
+  </div>
+</nav>
+
+<main>
+  <h1>posters</h1>
+  <p class="intro">Every animal show gets its own artwork. A few favourites from the wall so far.</p>
+  <div class="poster-grid">
+    <a class="poster-card" href="images/posters/animal-poster-album-release.jpg" target="_blank"><img src="images/posters/animal-poster-album-release.jpg" alt="animal — album release show poster, Tranzac Club" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-tapestry-oct.jpg" target="_blank"><img src="images/posters/animal-poster-tapestry-oct.jpg" alt="animal — Tapestry October show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-hab-sept.jpg" target="_blank"><img src="images/posters/animal-poster-hab-sept.jpg" alt="animal — live from the hab September show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-rubber-tire.jpg" target="_blank"><img src="images/posters/animal-poster-rubber-tire.jpg" alt="animal &amp; Rubber Tire Peep Show — Tranzac Club poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-montreal.jpg" target="_blank"><img src="images/posters/animal-poster-montreal.jpg" alt="animal — Montreal show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-tapestry-jad.jpg" target="_blank"><img src="images/posters/animal-poster-tapestry-jad.jpg" alt="animal — live from Tapestry with JAD show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-habitat-jam.jpg" target="_blank"><img src="images/posters/animal-poster-habitat-jam.jpg" alt="animal — live from le hab jam poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-stackt.jpg" target="_blank"><img src="images/posters/animal-poster-stackt.jpg" alt="animal — STACKT Market show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-animals.jpg" target="_blank"><img src="images/posters/animal-poster-animals.jpg" alt="animal — animals show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-first.jpg" target="_blank"><img src="images/posters/animal-poster-first.jpg" alt="animal — first show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-summer-habitat.jpg" target="_blank"><img src="images/posters/animal-poster-summer-habitat.jpg" alt="animal — summer Habitat show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-el-mo-halloween.jpg" target="_blank"><img src="images/posters/animal-poster-el-mo-halloween.jpg" alt="animal — El Mocambo Halloween show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-tapestry-all-improv-poster.jpg" target="_blank"><img src="images/posters/animal-tapestry-all-improv-poster.jpg" alt="animal — Tapestry all-improv show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-christmas.jpg" target="_blank"><img src="images/posters/animal-poster-christmas.jpg" alt="animal — Christmas show poster" loading="lazy"></a>
+    <a class="poster-card" href="images/posters/animal-poster-punch-dog.jpg" target="_blank"><img src="images/posters/animal-poster-punch-dog.jpg" alt="animal — punch dog show poster" loading="lazy"></a>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 animal · Toronto, ON · <a href="https://instagram.com/animalband_" target="_blank" rel="noopener">@animalband_</a></p>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+})();
+</script>
+</body>
+</html>
